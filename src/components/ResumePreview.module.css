@@ -1,0 +1,307 @@
+/* Resume Preview — Clean, ATS-friendly layout */
+/* Also serves as print stylesheet for PDF export */
+
+.resume {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-glass);
+  margin-bottom: var(--space-lg);
+}
+
+.name {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: none;
+  -webkit-text-fill-color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.contact span {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* --- Sections --- */
+.section {
+  margin-bottom: var(--space-xl);
+}
+
+.sectionTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--accent-primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  margin-bottom: var(--space-md);
+}
+
+.summary {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* --- Entries (Experience, Education) --- */
+.entry {
+  margin-bottom: var(--space-lg);
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.entryTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.entrySubtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.entryDate {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- Bullets --- */
+.bullets {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.bullets li {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-primary);
+}
+
+/* --- Tech Tags --- */
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.techTag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: var(--accent-primary-light);
+  font-weight: 500;
+}
+
+/* --- Skills --- */
+.skillsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.skillCategory {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.skillList {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* --- Certifications --- */
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .certGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.certItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.certName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.certMeta {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+}
+
+/* --- Disclaimer --- */
+.disclaimer {
+  margin-top: var(--space-xl);
+  padding: var(--space-md);
+  background: rgba(234, 179, 8, 0.05);
+  border: 1px solid rgba(234, 179, 8, 0.15);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+
+.disclaimer strong {
+  color: var(--score-good);
+}
+
+/* --- Print Styles --- */
+@media print {
+  .resume {
+    background: white;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    max-width: none;
+    font-size: 0.85rem; /* Base font size reduction */
+  }
+
+  /* Compact spacing for print to ensure 1-page fits */
+  .header {
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  .sectionTitle {
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .entry {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  .entryHeader {
+    margin-bottom: 4px;
+  }
+
+  .bullets li {
+    font-size: 0.85rem;
+    padding-left: 12px;
+    margin-bottom: 2px;
+  }
+
+  .name {
+    color: #111;
+    -webkit-text-fill-color: #111;
+  }
+
+  .contact {
+    color: #444;
+  }
+
+  .sectionTitle {
+    color: #1a1a6e;
+    border-bottom-color: #ddd;
+  }
+
+  .summary,
+  .entrySubtitle,
+  .bullets li,
+  .skillList,
+  .certMeta {
+    color: #333;
+  }
+
+  .entryTitle,
+  .skillCategory,
+  .certName {
+    color: #111;
+  }
+
+  .entryDate {
+    color: #666;
+  }
+
+  .bullets li::before {
+    color: #1a1a6e;
+  }
+
+  .techTag {
+    background: #f0f0f8;
+    border-color: #ddd;
+    color: #1a1a6e;
+  }
+
+  .disclaimer {
+    background: #fffbe6;
+    border-color: #eee;
+    color: #666;
+  }
+
+  .disclaimer strong {
+    color: #b45309;
+  }
+}
